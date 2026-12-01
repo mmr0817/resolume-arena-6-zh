@@ -34,5 +34,5 @@ jobs:
         uses: softprops/action-gh-release@v2
         with:
           files: |
-            dist/Resolume汉化包.dmg
-            dist/Resolume汉化包-Windows.zip
+            dist/ResolumeArena6-zh-CN.dmg
+            dist/ResolumeArena6-zh-CN-Windows.zip

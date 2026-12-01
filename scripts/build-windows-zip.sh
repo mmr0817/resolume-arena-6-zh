@@ -4,7 +4,7 @@
 set -euo pipefail
 ROOT="$(cd "$(dirname "$0")/.." && pwd)"
 DIST="$ROOT/dist"
-NAME="Resolume汉化包-Windows"
+NAME="ResolumeArena6-zh-CN-Windows"
 STAGE="$DIST/win-stage/$NAME"
 
 rm -rf "$DIST/win-stage" "$DIST/$NAME.zip"

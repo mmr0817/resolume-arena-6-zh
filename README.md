@@ -81,8 +81,8 @@ Resolume Arena 6/
 ## 构建发行包
 
 ```bash
-./scripts/build-dmg.sh          # → dist/Resolume汉化包.dmg
-./scripts/build-windows-zip.sh  # → dist/Resolume汉化包-Windows.zip
+./scripts/build-dmg.sh          # → dist/ResolumeArena6-zh-CN.dmg
+./scripts/build-windows-zip.sh  # → dist/ResolumeArena6-zh-CN-Windows.zip
 ```
 
 发行包内容与仓库文件一致，只是把 ASCII 文件名换成了中文（`install.command` → `安装汉化.command`）。

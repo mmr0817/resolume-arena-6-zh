@@ -4,7 +4,8 @@ set -euo pipefail
 ROOT="$(cd "$(dirname "$0")/.." && pwd)"
 DIST="$ROOT/dist"
 STAGE="$DIST/dmg-stage"
-NAME="Resolume汉化包"
+NAME="ResolumeArena6-zh-CN"
+VOLNAME="Resolume汉化包"
 
 rm -rf "$STAGE" "$DIST/$NAME.dmg"
 mkdir -p "$STAGE/工具"
@@ -24,6 +25,6 @@ cp "$ROOT/macos/tools/setmode" "$STAGE/工具/setmode"
 
 chmod +x "$STAGE"/*.command "$STAGE/工具/setmode"
 
-hdiutil create -volname "$NAME" -srcfolder "$STAGE" -ov -fs HFS+ \
+hdiutil create -volname "$VOLNAME" -srcfolder "$STAGE" -ov -fs HFS+ \
   -format UDZO -imagekey zlib-level=9 "$DIST/$NAME.dmg" >/dev/null
 echo "✓ dist/$NAME.dmg"
