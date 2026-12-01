@@ -47,5 +47,21 @@ case "$choice" in
 esac
 
 echo
-echo "✓ 完成。Resolume 若没自动重排，重启一次即可。"
+echo "⚠ 重要：Resolume 的 OpenGL 上下文绑定在显示器上，切换分辨率/显示器后"
+echo "  必须【完全退出并重新打开 Resolume】，否则预览监视器、输出可能黑屏或错位。"
+if pgrep -f "Arena.app/Contents/MacOS/Arena" >/dev/null 2>&1; then
+  read -r -p "现在就重启 Resolume 吗？[y/N] " ans
+  case "$ans" in
+    y|Y)
+      osascript -e 'tell application "Arena" to quit' >/dev/null 2>&1 &
+      OSA=$!
+      for _ in $(seq 8); do pgrep -f "Arena.app/Contents/MacOS/Arena" >/dev/null || break; sleep 1; done
+      kill $OSA >/dev/null 2>&1; wait $OSA 2>/dev/null
+      pkill -f "Arena.app/Contents/MacOS/Arena" >/dev/null 2>&1; sleep 2
+      open -a "/Applications/Resolume Arena 6/Arena.app" 2>/dev/null
+      echo "✓ 已重启 Resolume"
+      ;;
+    *) echo "  请记得稍后手动重启 Resolume。" ;;
+  esac
+fi
 read -r -p "按回车键退出..." _
