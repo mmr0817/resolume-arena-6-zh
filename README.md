@@ -62,6 +62,7 @@ Resolume Arena 6/
 │   ├── install.command          # 安装
 │   ├── uninstall.command        # 还原
 │   ├── display-scale/scale.command
+│   ├── fix-preview-hidpi.command   # Retina 下预览四分屏的修复
 │   └── tools/setmode.swift      # 切换分辨率的小工具（源码，产物不入库）
 ├── windows/
 │   ├── 安装汉化.bat / 恢复英文.bat
