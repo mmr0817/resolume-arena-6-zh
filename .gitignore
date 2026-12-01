@@ -1,0 +1,13 @@
+# 构建产物
+dist/
+*.dmg
+*.zip
+
+# 编译出的二进制（用 scripts/build-setmode.sh 生成）
+macos/tools/setmode
+
+# 系统垃圾
+.DS_Store
+__MACOSX/
+Thumbs.db
+desktop.ini
